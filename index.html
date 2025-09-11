@@ -1,44 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | E-commerce product page</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <title>Frontend Mentor | E-commerce product page</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <button
+        id="menu-button"
+        type="button"
+        class="menu-button"
+        aria-label="Menu"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+      >
+        <img src="./images/icon-menu.svg" alt="" />
+      </button>
 
-  Collections
-  Men
-  Women
-  About
-  Contact
+      <a href="#">
+        <img src="./images/logo.svg" alt="Sneakers Website Logo" class="logo" />
+      </a>
 
-  Sneaker Company
+      <ul class="nav-links">
+        <li class="nav-link"><a href="#">Collections</a></li>
+        <li class="nav-link"><a href="#">Men</a></li>
+        <li class="nav-link"><a href="#">Women</a></li>
+        <li class="nav-link"><a href="#">About</a></li>
+        <li class="nav-link"><a href="#">Contact</a></li>
+      </ul>
 
-  Fall Limited Edition Sneakers
+      <button
+        id="cart-button"
+        type="button"
+        class="cart-button"
+        aria-label="Shopping Cart"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+      >
+        <img src="./images/icon-cart.svg" alt="" />
+        <span class="cart-badge">0</span>
+      </button>
 
-  These low-profile sneakers are your perfect casual wear companion. Featuring a 
-  durable rubber outer sole, they’ll withstand everything the weather can offer.
+      <a href="#">
+        <img
+          src="./images/image-avatar.png"
+          alt="User Avatar"
+          class="user-profile"
+        />
+      </a>
+    </nav>
+    <main class="product-page">
+      <section class="product">
+        <div id="product-gallery" class="product-gallery">
+          <div class="product-gallery__preview">
+            <button
+              type="button"
+              class="product-gallery__nav-button"
+              aria-label="Previous image"
+            >
+              <img src="./images/icon-previous.svg" alt="" />
+            </button>
+            <img
+              src="./images/image-product-1.jpg"
+              alt="Fall Limited Edition Sneakers"
+            />
+            <button
+              type="button"
+              class="product-gallery__nav-button"
+              aria-label="Next image"
+            >
+              <img src="./images/icon-next.svg" alt="" />
+            </button>
+          </div>
+          <div class="product-gallery__thumbnails">
+            <img
+              src="./images/image-product-1-thumbnail.jpg"
+              alt="Fall Limited Edition Sneakers"
+              class="product-gallery__thumbnail"
+              role="button"
+              tabindex="0"
+            />
+            <img
+              src="./images/image-product-2-thumbnail.jpg"
+              alt="Fall Limited Edition Sneakers"
+              class="product-gallery__thumbnail"
+              role="button"
+              tabindex="0"
+            />
+            <img
+              src="./images/image-product-3-thumbnail.jpg"
+              alt="Fall Limited Edition Sneakers"
+              class="product-gallery__thumbnail"
+              role="button"
+              tabindex="0"
+            />
+            <img
+              src="./images/image-product-4-thumbnail.jpg"
+              alt="Fall Limited Edition Sneakers"
+              class="product-gallery__thumbnail"
+              role="button"
+              tabindex="0"
+            />
+          </div>
+        </div>
+        <article class="product-details">
+          <header class="product-details__header">
+            <h1 class="product-details__title">
+              Fall Limited Edition Sneakers
+            </h1>
+            <span class="product-details__brand">Sneaker Company</span>
+          </header>
+          <p class="product-details__description">
+            These low-profile sneakers are your perfect casual wear companion.
+            Featuring a durable rubber outer sole, they`ll withstand everything
+            the weather can offer.
+          </p>
+          <div class="product-details__pricing">
+            <span class="product-details__price">$125.00</span>
+            <span class="product-details__discount">50%</span>
+            <span class="product-details__original-price">$250.00</span>
+          </div>
+          <form id="add-to-cart-form" class="product-details__form">
+            <label for="quantity">Quantity</label>
+            <div class="quantity-selector">
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                class="quantity-selector__button"
+              >
+                <img src="./images/icon-minus.svg" alt="" />
+              </button>
+              <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                min="0"
+                value="0"
+              />
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                class="quantity-selector__button"
+              >
+                <img src="./images/icon-plus.svg" alt="" />
+              </button>
+            </div>
+            <button type="submit" class="add-to-cart-button">
+              Add to cart
+            </button>
+          </form>
+        </article>
+      </section>
+    </main>
 
-  $125.00
-  50%
-  $250.00
-
-  0
-  Add to cart
-  
-  <div class="attribution">
+    <!-- <div class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
-</body>
+    Coded by <a href="https://github.com/lhlam2515">lhlam2515</a>.
+  </div> -->
+  </body>
 </html>
