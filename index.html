@@ -123,24 +123,22 @@
           </div>
         </div>
         <article class="product-details">
-          <header class="product-details__header">
-            <h1 class="product-details__title">
-              Fall Limited Edition Sneakers
-            </h1>
-            <span class="product-details__brand">Sneaker Company</span>
-          </header>
-          <p class="product-details__description">
-            These low-profile sneakers are your perfect casual wear companion.
-            Featuring a durable rubber outer sole, they`ll withstand everything
-            the weather can offer.
-          </p>
-          <div class="product-details__pricing">
-            <span class="product-details__price">$125.00</span>
-            <span class="product-details__discount">50%</span>
-            <span class="product-details__original-price">$250.00</span>
+          <div class="product-info">
+            <span class="product-info__company">Sneaker Company</span>
+            <h1 class="product-info__title">Fall Limited Edition Sneakers</h1>
+            <p class="product-info__description">
+              These low-profile sneakers are your perfect casual wear companion.
+              Featuring a durable rubber outer sole, they’ll withstand
+              everything the weather can offer.
+            </p>
           </div>
-          <form id="add-to-cart-form" class="product-details__form">
-            <label for="quantity">Quantity</label>
+          <div class="product-price">
+            <span class="product-price__current">$125.00</span>
+            <span class="product-price__discount">50%</span>
+            <span class="product-price__original">$250.00</span>
+          </div>
+          <form id="add-to-cart-form" class="add-to-cart-form">
+            <label for="quantity" class="sr-only">Quantity</label>
             <div class="quantity-selector">
               <button
                 type="button"
@@ -165,6 +163,7 @@
               </button>
             </div>
             <button type="submit" class="add-to-cart-button">
+              <img src="./images/icon-cart.svg" alt="" />
               Add to cart
             </button>
           </form>
