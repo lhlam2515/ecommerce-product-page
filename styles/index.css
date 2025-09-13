@@ -270,7 +270,7 @@ main {
   background: var(--color-orange-300);
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 64rem) {
   .navbar {
     gap: var(--spacing-200);
     padding-block: var(--spacing-300);
