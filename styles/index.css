@@ -232,7 +232,13 @@ main {
 
 .quantity-selector > input {
   flex: 3;
+  min-width: 0;
   padding-block: var(--spacing-200);
+}
+
+.quantity-selector > input::-webkit-inner-spin-button,
+.quantity-selector > input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
 }
 
 .quantity-selector__button {
@@ -241,6 +247,7 @@ main {
   align-items: center;
   align-self: stretch;
   flex: 1;
+  cursor: pointer;
 }
 
 .add-to-cart-button {
