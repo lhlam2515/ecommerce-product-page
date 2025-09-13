@@ -19,6 +19,7 @@
 
     <title>Frontend Mentor | E-commerce product page</title>
     <link rel="stylesheet" href="./styles/index.css" />
+    <script src="./scripts/index.js" defer></script>
   </head>
   <body>
     <nav class="navbar">
@@ -68,6 +69,26 @@
         </a>
       </div>
     </nav>
+    <div id="navbar-menu" class="navbar-menu hidden">
+      <button
+        id="close-menu-button"
+        type="button"
+        class="close-menu-button"
+        aria-label="Close Menu"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+      >
+        <img src="./images/icon-close.svg" alt="" />
+      </button>
+
+      <ul class="nav-links">
+        <li class="nav-link"><a href="#">Collections</a></li>
+        <li class="nav-link"><a href="#">Men</a></li>
+        <li class="nav-link"><a href="#">Women</a></li>
+        <li class="nav-link"><a href="#">About</a></li>
+        <li class="nav-link"><a href="#">Contact</a></li>
+      </ul>
+    </div>
     <main class="product-page">
       <section class="product">
         <div id="product-gallery" class="product-gallery">
@@ -170,6 +191,7 @@
         </article>
       </section>
     </main>
+    <div id="lightbox-overlay" class="overlay hidden"></div>
 
     <!-- <div class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
