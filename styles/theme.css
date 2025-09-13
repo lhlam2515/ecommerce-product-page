@@ -1,0 +1,36 @@
+:root {
+  --font-family: "Kumbh Sans", sans-serif;
+
+  --color-white: hsl(0, 100%, 100%);
+  --color-black: hsl(0, 0%, 0%);
+
+  --color-grey-50: hsl(223, 64%, 98%);
+  --color-grey-100: hsl(219, 35%, 92%);
+  --color-grey-300: hsl(221, 22%, 81%);
+  --color-grey-500: hsl(219, 9%, 45%);
+  --color-grey-950: hsl(220, 13%, 13%);
+
+  --color-orange-300: hsl(26, 100%, 71%);
+  --color-orange-500: hsl(26, 100%, 55%);
+
+  --spacing-100: 0.5rem;
+  --spacing-200: 1rem;
+  --spacing-300: 1.5rem;
+  --spacing-400: 2rem;
+  --spacing-500: 2.5rem;
+  --spacing-600: 3rem;
+  --spacing-700: 3.5rem;
+  --spacing-900: 4.5rem;
+  --spacing-1000: 5rem;
+  --spacing-1200: 6rem;
+  --spacing-1300: 6.5rem;
+  --spacing-1600: 8rem;
+
+  --text-display: 700 2.75rem/1.1 var(--font-family);
+  --text-heading: 700 1.75rem/1.2 var(--font-family);
+  --text-body: 400 1rem/1.625 var(--font-family);
+  --text-body-bold: 700 1rem/1.625 var(--font-family);
+  --text-label: 400 0.9375rem/1.7 var(--font-family);
+  --text-small: 700 0.8125rem/1.2 var(--font-family);
+  --text-xsmall: 700 0.75rem/1.25 var(--font-family);
+}
