@@ -72,6 +72,10 @@ main {
   display: none;
 }
 
+.navbar-logo {
+  flex-shrink: 0;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -103,11 +107,13 @@ main {
   display: flex;
   align-items: flex-end;
   gap: var(--spacing-300);
+  flex-shrink: 0;
   margin-left: auto;
 }
 
 .cart-button {
   position: relative;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
@@ -122,6 +128,10 @@ main {
 
 .cart-badge[data-items-count="0"] {
   display: none;
+}
+
+.user-profile {
+  flex-shrink: 0;
 }
 
 .product-page {
