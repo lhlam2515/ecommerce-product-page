@@ -56,3 +56,9 @@
   font: var(--text-body-bold);
   color: var(--color-grey-950);
 }
+
+@media (min-width: 40rem) {
+  .product-info__title {
+    font: var(--text-display);
+  }
+}
