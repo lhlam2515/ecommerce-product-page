@@ -56,13 +56,40 @@
           aria-expanded="false"
         >
           <img src="./images/icon-cart.svg" alt="" />
-          <span class="cart-badge" data-items-count="0">0</span>
+          <span class="cart-badge" data-items-count="3">3</span>
         </button>
 
         <div id="cart-dropdown" class="cart-dropdown hidden">
           <p class="cart-dropdown__title">Cart</p>
           <div class="cart-dropdown__content">
-            <p class="cart-dropdown__empty-message">Your cart is empty.</p>
+            <!-- <p class="cart-dropdown__empty-message">Your cart is empty.</p> -->
+            <div class="cart-item">
+              <img
+                src="./images/image-product-1-thumbnail.jpg"
+                alt="Fall Limited Edition Sneakers"
+                class="cart-item__image"
+              />
+              <div class="cart-item__details">
+                <p class="cart-item__name">Fall Limited Edition Sneakers</p>
+                <div class="cart-item__price">
+                  <p class="cart-item__unit-price">
+                    $125.00 x
+                    <span class="cart-item__quantity" data-quantity="3">3</span>
+                  </p>
+                  <p class="cart-item__total-price">$375.00</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="cart-item__remove-button"
+                aria-label="Remove item"
+              >
+                <img src="./images/icon-delete.svg" alt="" />
+              </button>
+            </div>
+            <button type="button" id="checkout-button" class="checkout-button">
+              Checkout
+            </button>
           </div>
         </div>
 

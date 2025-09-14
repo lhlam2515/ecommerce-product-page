@@ -382,8 +382,41 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--spacing-200);
+  gap: var(--spacing-300);
   flex: 1;
+  padding-block-start: var(--spacing-300);
+  padding-inline: var(--spacing-300);
+}
+
+.cart-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+.cart-item__image {
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 0.25rem;
+  object-fit: cover;
+}
+
+.cart-item__price {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.cart-item__remove-button {
+  cursor: pointer;
+}
+
+.checkout-button {
+  padding: var(--spacing-200) var(--spacing-1300);
+  border-radius: 0.625rem;
+  background-color: var(--color-orange-500);
+  cursor: pointer;
 }
 
 @media (min-width: 40rem) {
