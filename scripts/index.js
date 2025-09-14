@@ -14,6 +14,9 @@ const thumbnails = productGallery.querySelectorAll(
   ".product-gallery__thumbnail"
 );
 
+const cartButton = document.getElementById("cart-button");
+const cartDropdown = document.getElementById("cart-dropdown");
+
 const toggleMenu = () => {
   navbarMenu.classList.toggle("hidden");
   menuOverlay.classList.toggle("hidden");
@@ -23,6 +26,12 @@ const toggleMenu = () => {
 menuButton.addEventListener("click", toggleMenu);
 closeMenuButton.addEventListener("click", toggleMenu);
 menuOverlay.addEventListener("click", toggleMenu);
+
+const toggleCartDropdown = () => {
+  cartDropdown.classList.toggle("hidden");
+};
+
+cartButton.addEventListener("click", toggleCartDropdown);
 
 const getCurrentImage = (imageElement) => {
   const src = imageElement.getAttribute("src");

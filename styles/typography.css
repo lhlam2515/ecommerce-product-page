@@ -57,6 +57,17 @@
   color: var(--color-grey-950);
 }
 
+.cart-dropdown__title {
+  font: var(--text-body-bold);
+  color: var(--color-grey-950);
+}
+
+.cart-dropdown__empty-message {
+  font: var(--text-body);
+  color: var(--color-grey-500);
+  text-align: center;
+}
+
 @media (min-width: 40rem) {
   .product-info__title {
     font: var(--text-display);
