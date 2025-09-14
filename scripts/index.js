@@ -1,7 +1,7 @@
 const navbarMenu = document.getElementById("navbar-menu");
 const menuButton = document.getElementById("menu-button");
 const closeMenuButton = document.getElementById("close-menu-button");
-const lightboxOverlay = document.getElementById("lightbox-overlay");
+const menuOverlay = document.getElementById("menu-overlay");
 
 const productGallery = document.getElementById("product-gallery");
 const navButtons = productGallery.querySelectorAll(
@@ -16,16 +16,16 @@ const thumbnails = productGallery.querySelectorAll(
 
 const toggleMenu = () => {
   navbarMenu.classList.toggle("hidden");
-  lightboxOverlay.classList.toggle("hidden");
+  menuOverlay.classList.toggle("hidden");
   document.body.classList.toggle("no-scroll");
 };
 
 menuButton.addEventListener("click", toggleMenu);
 closeMenuButton.addEventListener("click", toggleMenu);
-lightboxOverlay.addEventListener("click", toggleMenu);
+menuOverlay.addEventListener("click", toggleMenu);
 
-const getCurrentImage = () => {
-  const src = mainImage.getAttribute("src");
+const getCurrentImage = (imageElement) => {
+  const src = imageElement.getAttribute("src");
   return src.split("/").pop().split(".")[0];
 };
 
@@ -40,33 +40,33 @@ const getNextImage = (currentImage, numberOfImages, direction) => {
   return newImageNumber;
 };
 
-const navigateImage = (event) => {
-  const currentImage = getCurrentImage();
-  const numberOfImages = thumbnails.length;
+const navigateImage = (event, imageElement, thumbnailElements) => {
+  const currentImage = getCurrentImage(imageElement);
+  const numberOfImages = thumbnailElements.length;
   const direction = event.currentTarget.dataset.direction;
 
   const newImageNumber = getNextImage(currentImage, numberOfImages, direction);
 
   const newImageSrc = currentImage.replace(/\d+$/, newImageNumber);
-  mainImage.setAttribute("src", `./images/${newImageSrc}.jpg`);
+  imageElement.setAttribute("src", `./images/${newImageSrc}.jpg`);
 
-  updateActiveThumbnail();
+  updateActiveThumbnail(imageElement, thumbnailElements);
 };
 
-const chooseThumbnail = (event) => {
+const chooseThumbnail = (event, imageElement, thumbnailElements) => {
   const selectedThumbnail = event.currentTarget;
   let newImageSrc = selectedThumbnail.getAttribute("src");
 
   newImageSrc = newImageSrc.replace("-thumbnail", "");
-  mainImage.setAttribute("src", newImageSrc);
+  imageElement.setAttribute("src", newImageSrc);
 
-  updateActiveThumbnail();
+  updateActiveThumbnail(imageElement, thumbnailElements);
 };
 
-const updateActiveThumbnail = () => {
-  const currentImage = getCurrentImage();
+const updateActiveThumbnail = (imageElement, thumbnailElements) => {
+  const currentImage = getCurrentImage(imageElement);
 
-  thumbnails.forEach((thumbnail) => {
+  thumbnailElements.forEach((thumbnail) => {
     const thumbImage = thumbnail.getAttribute("src");
 
     if (thumbImage.includes(currentImage)) {
@@ -78,9 +78,97 @@ const updateActiveThumbnail = () => {
 };
 
 navButtons.forEach((button) => {
-  button.addEventListener("click", navigateImage);
+  button.addEventListener("click", (event) =>
+    navigateImage(event, mainImage, thumbnails)
+  );
 });
 
 thumbnails.forEach((thumbnail) => {
-  thumbnail.addEventListener("click", chooseThumbnail);
+  thumbnail.addEventListener("click", (event) =>
+    chooseThumbnail(event, mainImage, thumbnails)
+  );
 });
+
+let lightboxOverlay = document.getElementById("lightbox-overlay");
+
+const createLightboxElement = (productGallery) => {
+  const lightbox = document.createElement("div");
+  lightbox.id = "lightbox-overlay";
+  lightbox.className = "lightbox overlay";
+
+  const lightboxContent = document.createElement("div");
+  lightboxContent.className = "product-gallery";
+
+  const closeButton = document.createElement("button");
+  closeButton.id = "close-lightbox-button";
+  closeButton.type = "button";
+  closeButton.className = "lightbox__close-button";
+  closeButton.setAttribute("aria-label", "Close lightbox");
+  closeButton.innerHTML = `<img src="./images/icon-close.svg" alt="" width="20" height="20" />`;
+
+  const preview = productGallery.querySelector(".product-gallery__preview");
+  const thumbnails = productGallery.querySelector(
+    ".product-gallery__thumbnails"
+  );
+
+  lightboxContent.appendChild(closeButton);
+  lightboxContent.appendChild(preview.cloneNode(true));
+  lightboxContent.appendChild(thumbnails.cloneNode(true));
+  lightbox.appendChild(lightboxContent);
+
+  document.body.appendChild(lightbox);
+  return lightbox;
+};
+
+const bindLightboxEvents = (lightboxOverlay) => {
+  const closeLightboxButton = document.getElementById("close-lightbox-button");
+  const lightboxMainImage = lightboxOverlay.querySelector(
+    ".product-gallery__preview > img"
+  );
+  const lightboxNavButtons = lightboxOverlay.querySelectorAll(
+    ".product-gallery__nav-button"
+  );
+  const lightboxThumbnails = lightboxOverlay.querySelectorAll(
+    ".product-gallery__thumbnail"
+  );
+
+  closeLightboxButton.addEventListener("click", toggleLightbox);
+  lightboxOverlay.addEventListener("click", (event) => {
+    if (event.target === lightboxOverlay) {
+      toggleLightbox();
+    }
+  });
+
+  lightboxNavButtons.forEach((button) => {
+    button.addEventListener("click", (event) =>
+      navigateImage(event, lightboxMainImage, lightboxThumbnails)
+    );
+  });
+
+  lightboxThumbnails.forEach((thumbnail) => {
+    thumbnail.addEventListener("click", (event) =>
+      chooseThumbnail(event, lightboxMainImage, lightboxThumbnails)
+    );
+  });
+};
+
+const toggleLightbox = () => {
+  if (window.innerWidth < 768) return;
+
+  if (lightboxOverlay) {
+    document.body.removeChild(lightboxOverlay);
+    lightboxOverlay = null;
+    closeLightboxButton = null;
+    document.body.classList.remove("no-scroll");
+    return;
+  }
+
+  document.body.classList.add("no-scroll");
+  if (!lightboxOverlay) {
+    lightboxOverlay = createLightboxElement(productGallery);
+  }
+
+  bindLightboxEvents(lightboxOverlay);
+};
+
+mainImage.addEventListener("click", toggleLightbox);
