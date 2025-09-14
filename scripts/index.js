@@ -16,6 +16,15 @@ const thumbnails = productGallery.querySelectorAll(
 
 const cartButton = document.getElementById("cart-button");
 const cartDropdown = document.getElementById("cart-dropdown");
+const cartBadge = cartButton.querySelector(".cart-badge");
+const cartDropdownContent = cartDropdown.querySelector(
+  ".cart-dropdown__content"
+);
+
+const addToCartForm = document.getElementById("add-to-cart-form");
+const quantitySelector = addToCartForm.querySelector(".quantity-selector");
+const quantityInput = addToCartForm.querySelector("#quantity");
+const addToCartButton = addToCartForm.querySelector(".add-to-cart-button");
 
 const toggleMenu = () => {
   navbarMenu.classList.toggle("hidden");
@@ -32,6 +41,140 @@ const toggleCartDropdown = () => {
 };
 
 cartButton.addEventListener("click", toggleCartDropdown);
+
+const updateQuantity = (action) => {
+  let currentQuantity = parseInt(quantityInput.value, 10);
+
+  if (action === "increase") {
+    currentQuantity += 1;
+  } else if (action === "decrease" && currentQuantity > 0) {
+    currentQuantity -= 1;
+  }
+
+  quantityInput.value = currentQuantity;
+};
+
+const updateCartBadge = (newCount) => {
+  cartBadge.textContent = newCount;
+  cartBadge.setAttribute("data-items-count", newCount);
+};
+
+quantitySelector.addEventListener("click", (event) => {
+  if (event.target.classList.contains("quantity-selector__button")) {
+    const action = event.target.dataset.action;
+    updateQuantity(action);
+  }
+});
+
+const createCartItemElement = (thumbnailSrc, productName, price, quantity) => {
+  const cartItem = document.createElement("div");
+  cartItem.className = "cart-item";
+
+  cartItem.innerHTML = `
+    <img 
+      src="${thumbnailSrc}" 
+      alt="${productName}" 
+      class="cart-item__image" 
+    />  
+    <div class="cart-item__details">
+      <p class="cart-item__name">${productName}</p>
+      <div class="cart-item__price">
+        <p class="cart-item__unit-price">
+          $${price} x
+          <span class="cart-item__quantity" data-quantity="${quantity}">${quantity}</span>
+        </p>
+        <p class="cart-item__total-price">$${price * quantity}.00</p>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="cart-item__remove-button"
+      aria-label="Remove item"
+    >
+      <img src="./images/icon-delete.svg" alt="Delete" />
+    </button>
+  `;
+
+  cartItem
+    .querySelector(".cart-item__remove-button")
+    .addEventListener("click", () => {
+      const qty = parseInt(
+        cartItem.querySelector(".cart-item__quantity").dataset.quantity,
+        10
+      );
+
+      // Update badge
+      const currentCartCount = parseInt(cartBadge.textContent, 10);
+      updateCartBadge(currentCartCount - qty);
+
+      // Remove item
+      cartItem.remove();
+
+      // Show "empty" message if cart is now empty
+      if (!cartDropdownContent.querySelector(".cart-item")) {
+        cartDropdownContent.innerHTML = `<p class="cart-dropdown__empty-message">Your cart is empty.</p>`;
+      }
+    });
+
+  return cartItem;
+};
+
+const productName = "Fall Limited Edition Sneakers";
+const productPrice = 125;
+const productThumbnailSrc = "./images/image-product-1-thumbnail.jpg";
+
+// Handle form submit (add to cart)
+addToCartForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const quantity = parseInt(quantityInput.value, 10);
+  if (quantity === 0) return;
+
+  let currentCartCount = parseInt(cartBadge.textContent, 10) || 0;
+  updateCartBadge(currentCartCount + quantity);
+
+  // Check if item already exists
+  let existingItem = null;
+  cartDropdownContent.querySelectorAll(".cart-item").forEach((node) => {
+    if (node.querySelector(".cart-item__name").textContent === productName) {
+      existingItem = node;
+    }
+  });
+
+  if (existingItem) {
+    const quantitySpan = existingItem.querySelector(".cart-item__quantity");
+    const existingQuantity = parseInt(quantitySpan.dataset.quantity, 10);
+    const newQuantity = existingQuantity + quantity;
+
+    quantitySpan.dataset.quantity = newQuantity;
+    quantitySpan.textContent = newQuantity;
+
+    // Update total price
+    const totalPriceEl = existingItem.querySelector(".cart-item__total-price");
+    totalPriceEl.textContent = `$${productPrice * newQuantity}.00`;
+  } else {
+    cartDropdownContent.childNodes.forEach((node) => node.remove());
+    cartDropdownContent.innerHTML = ""; // Clear "empty" message
+
+    const cartItemEl = createCartItemElement(
+      productThumbnailSrc,
+      productName,
+      productPrice,
+      quantity
+    );
+    cartDropdownContent.appendChild(cartItemEl);
+
+    // Add checkout button
+    const checkoutButton = document.createElement("button");
+    checkoutButton.type = "button";
+    checkoutButton.className = "checkout-button";
+    checkoutButton.textContent = "Checkout";
+    cartDropdownContent.appendChild(checkoutButton);
+  }
+
+  // Reset quantity
+  quantityInput.value = 0;
+});
 
 const getCurrentImage = (imageElement) => {
   const src = imageElement.getAttribute("src");
